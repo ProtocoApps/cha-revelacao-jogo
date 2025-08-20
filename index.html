@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chá Revelação - Jogo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela inicial -->
+        <div id="start-screen" class="screen active">
+            <div class="content">
+                <h1>🍼 Chá Revelação 🍼</h1>
+                <p>Responda as perguntas e descubra o sexo do bebê!</p>
+                <p>Você tem 30 segundos para cada pergunta!</p>
+                <button id="start-btn" class="btn">Começar Jogo</button>
+            </div>
+        </div>
+
+        <!-- Tela do jogo -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <div class="score">Pontuação: <span id="score">0</span></div>
+                <div class="progress">Pergunta <span id="current-question">1</span> de <span id="total-questions">12</span></div>
+                <div class="timer">
+                    <div class="timer-bar">
+                        <div id="timer-fill" class="timer-fill"></div>
+                    </div>
+                    <span id="time-left">30</span>s
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question-text">Pergunta aqui...</h2>
+                <div class="options">
+                    <button class="option-btn" data-index="0">Opção A</button>
+                    <button class="option-btn" data-index="1">Opção B</button>
+                    <button class="option-btn" data-index="2">Opção C</button>
+                    <button class="option-btn" data-index="3">Opção D</button>
+                </div>
+            </div>
+
+            <div class="baby-container">
+                <div id="baby" class="baby">
+                    <div class="baby-face">👶</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de resultado -->
+        <div id="result-screen" class="screen">
+            <div class="content">
+                <div id="result-message"></div>
+                <div id="baby-result" class="baby-result"></div>
+                <button id="next-btn" class="btn">Próxima Pergunta</button>
+                <button id="restart-btn" class="btn secondary">Reiniciar Jogo</button>
+            </div>
+        </div>
+
+        <!-- Tela de transição para perguntas difíceis -->
+        <div id="transition-screen" class="screen">
+            <div class="content">
+                <h2>🎯 Agora vamos as perguntas vão ficar um pouquinho mais difíceis 🎯</h2>
+                <p class="subtitle">Bora ver se estão prontos!</p>
+                <button id="continue-btn" class="btn">Continuar</button>
+            </div>
+        </div>
+
+
+
+        <!-- Tela final -->
+        <div id="final-screen" class="screen">
+            <div class="content">
+                <h2>🎉 Jogo Finalizado! 🎉</h2>
+                <p>Sua pontuação final: <span id="final-score">0</span></p>
+                <div id="final-baby" class="final-baby"></div>
+                <button id="play-again-btn" class="btn">Jogar Novamente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Som de explosão -->
+    <audio id="explosion-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
